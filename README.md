@@ -4,6 +4,16 @@ An experimental 3D simulation of hierarchical pattern recognition and
 associative memory, inspired by Ray Kurzweil's *How to Create a Mind*. It is not
 a model of the biological brain; see [LIMITATIONS](docs/LIMITATIONS.md).
 
+![A drawing of a house lights up pixels, edges, shapes and the house concept, then the house memory](docs/images/recognition.png)
+
+*A drawing of a house, recognized layer by layer from the bottom up, activates the
+"house" memory.*
+
+![Close-up of the house memory, its links, and a panel with its details](docs/images/memory.png)
+
+*Activity spreads from "house" to linked memories. The panel on the right shows and
+edits its links.*
+
 **Status:** all eight planned phases are complete. The design is described in
 [ARCHITECTURE](docs/ARCHITECTURE.md).
 
@@ -93,6 +103,10 @@ file to Blender. Results are named after the file:
 /Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python-exit-code 1 --python blender/build_mind.py -- --snapshot ~/Desktop/my_mind.json --still
 ```
 
+<img src="docs/images/blender_render.png" width="420" alt="Blender render of the mind recognizing a boat">
+
+*A real mind recognizing a boat, exported from the app and rendered in Blender.*
+
 ## Change the shared spec
 
 Edit files in `shared/` only, then refresh Godot's copy:
@@ -117,5 +131,11 @@ If you changed layers, positions or colors, build the Blender mind again too.
 | `godot/ui/` | Panels and dialogs |
 | `godot/data/starter_*.json` | Starter concepts as strokes, and links between memories |
 | `godot/data/shared/` | Generated copy of `shared/`; do not edit |
+| `docs/` | Architecture, limitations and images |
 | `tools/` | Sync, test and app build scripts |
 | `build/` | The built app; not kept in git |
+
+## License
+
+[MIT](LICENSE). The built Mac app also contains [Godot Engine](https://godotengine.org/license/),
+which has its own MIT license.
