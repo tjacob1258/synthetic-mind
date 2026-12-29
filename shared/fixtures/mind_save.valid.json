@@ -1,0 +1,109 @@
+{
+  "format_version": 1,
+  "spec_version": "1.0.0",
+  "name": "Example mind",
+  "tick": 42,
+  "simulated_time_us": 2100000,
+  "parameters": {
+    "tick_rate_hz": 20,
+    "recognition": {
+      "gain": 12.0,
+      "threshold": 0.6,
+      "expectation_bias": 0.15,
+      "minimum_evidence": 0.35
+    },
+    "memory": {
+      "retention": 0.6,
+      "spread": 0.3,
+      "learning_rate": 0.1,
+      "decay_per_second": 0.001,
+      "association_window": 2.0
+    }
+  },
+  "recognizers": [
+    {
+      "id": "object:house_1",
+      "layer": "objects",
+      "label": "house",
+      "threshold": 0.6,
+      "gain": 12,
+      "examples_seen": 1,
+      "inputs": [
+        {
+          "source": "shape:triangle",
+          "weight": 1,
+          "expected_size": 0.5,
+          "size_variability": 0.1,
+          "expected_position": [
+            0,
+            -0.3
+          ],
+          "position_variability": 0.1
+        },
+        {
+          "source": "shape:rectangle",
+          "weight": 1,
+          "expected_size": 0.5,
+          "size_variability": 0.1,
+          "expected_position": [
+            0,
+            0.2
+          ],
+          "position_variability": 0.1
+        }
+      ]
+    },
+    {
+      "id": "concept:house",
+      "layer": "concepts",
+      "label": "house",
+      "threshold": 0.6,
+      "gain": 12,
+      "examples_seen": 1,
+      "inputs": [
+        {
+          "source": "object:house_1",
+          "weight": 1,
+          "expected_size": 0.5,
+          "size_variability": 0.1,
+          "expected_position": [
+            0,
+            0
+          ],
+          "position_variability": 0.1
+        }
+      ]
+    }
+  ],
+  "memories": [
+    {
+      "id": "mem:house",
+      "label": "house",
+      "concept_id": "concept:house",
+      "activation": 0.8,
+      "times_activated": 3,
+      "created_tick": 1,
+      "pending_input": 0,
+      "trace": 0
+    },
+    {
+      "id": "mem:door",
+      "label": "door",
+      "activation": 0.3,
+      "times_activated": 1,
+      "created_tick": 5,
+      "pending_input": 0,
+      "trace": 0
+    }
+  ],
+  "associations": [
+    {
+      "source": "mem:house",
+      "target": "mem:door",
+      "weight": 0.5,
+      "coactivations": 2,
+      "last_used_tick": 40,
+      "origin": "learned"
+    }
+  ]
+}

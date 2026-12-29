@@ -1,0 +1,633 @@
+[
+  {
+    "name": "mind_spec valid",
+    "schema": "mind_spec",
+    "set": [],
+    "remove": [],
+    "errors": []
+  },
+  {
+    "name": "layout valid",
+    "schema": "layout",
+    "set": [],
+    "remove": [],
+    "errors": []
+  },
+  {
+    "name": "snapshot valid",
+    "schema": "snapshot",
+    "set": [],
+    "remove": [],
+    "errors": []
+  },
+  {
+    "name": "mind_save valid",
+    "schema": "mind_save",
+    "set": [],
+    "remove": [],
+    "errors": []
+  },
+  {
+    "name": "missing field",
+    "schema": "mind_spec",
+    "set": [],
+    "remove": [
+      [
+        "layers",
+        0,
+        "color"
+      ]
+    ],
+    "errors": [
+      "required $.layers[0].color"
+    ]
+  },
+  {
+    "name": "unknown field",
+    "schema": "mind_spec",
+    "set": [
+      {
+        "path": [
+          "surprise"
+        ],
+        "value": 1
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "additionalProperties $.surprise"
+    ]
+  },
+  {
+    "name": "wrong type",
+    "schema": "mind_spec",
+    "set": [
+      {
+        "path": [
+          "layers"
+        ],
+        "value": "none"
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "type $.layers"
+    ]
+  },
+  {
+    "name": "boolean is not a number",
+    "schema": "mind_spec",
+    "set": [
+      {
+        "path": [
+          "memory_region",
+          "radius"
+        ],
+        "value": true
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "type $.memory_region.radius"
+    ]
+  },
+  {
+    "name": "fraction is not an integer",
+    "schema": "mind_spec",
+    "set": [
+      {
+        "path": [
+          "defaults",
+          "tick_rate_hz"
+        ],
+        "value": 20.5
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "type $.defaults.tick_rate_hz"
+    ]
+  },
+  {
+    "name": "whole float is an integer",
+    "schema": "mind_spec",
+    "set": [
+      {
+        "path": [
+          "defaults",
+          "tick_rate_hz"
+        ],
+        "value": 20.0
+      }
+    ],
+    "remove": [],
+    "errors": []
+  },
+  {
+    "name": "bad color",
+    "schema": "mind_spec",
+    "set": [
+      {
+        "path": [
+          "layers",
+          1,
+          "color"
+        ],
+        "value": "teal"
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "pattern $.layers[1].color"
+    ]
+  },
+  {
+    "name": "above maximum",
+    "schema": "mind_spec",
+    "set": [
+      {
+        "path": [
+          "defaults",
+          "recognition",
+          "threshold"
+        ],
+        "value": 1.5
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "maximum $.defaults.recognition.threshold"
+    ]
+  },
+  {
+    "name": "below minimum",
+    "schema": "mind_spec",
+    "set": [
+      {
+        "path": [
+          "defaults",
+          "memory",
+          "decay_per_second"
+        ],
+        "value": -1
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "minimum $.defaults.memory.decay_per_second"
+    ]
+  },
+  {
+    "name": "zero radius",
+    "schema": "mind_spec",
+    "set": [
+      {
+        "path": [
+          "memory_region",
+          "radius"
+        ],
+        "value": 0
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "exclusiveMinimum $.memory_region.radius"
+    ]
+  },
+  {
+    "name": "wrong constant",
+    "schema": "mind_spec",
+    "set": [
+      {
+        "path": [
+          "units",
+          "up_axis"
+        ],
+        "value": "Z"
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "const $.units.up_axis"
+    ]
+  },
+  {
+    "name": "constant of another type",
+    "schema": "mind_spec",
+    "set": [
+      {
+        "path": [
+          "units",
+          "up_axis"
+        ],
+        "value": 1
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "const $.units.up_axis"
+    ]
+  },
+  {
+    "name": "vector too short",
+    "schema": "mind_spec",
+    "set": [
+      {
+        "path": [
+          "memory_region",
+          "center"
+        ],
+        "value": [
+          0,
+          1
+        ]
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "minItems $.memory_region.center"
+    ]
+  },
+  {
+    "name": "vector too long",
+    "schema": "mind_spec",
+    "set": [
+      {
+        "path": [
+          "memory_region",
+          "center"
+        ],
+        "value": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "maxItems $.memory_region.center"
+    ]
+  },
+  {
+    "name": "empty name",
+    "schema": "mind_spec",
+    "set": [
+      {
+        "path": [
+          "layers",
+          0,
+          "name"
+        ],
+        "value": ""
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "minLength $.layers[0].name"
+    ]
+  },
+  {
+    "name": "several errors",
+    "schema": "mind_spec",
+    "set": [
+      {
+        "path": [
+          "layers",
+          0,
+          "id"
+        ],
+        "value": "smells"
+      },
+      {
+        "path": [
+          "layers",
+          2,
+          "learned"
+        ],
+        "value": "no"
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "enum $.layers[0].id",
+      "type $.layers[2].learned"
+    ]
+  },
+  {
+    "name": "layers out of order",
+    "schema": "mind_spec",
+    "set": [
+      {
+        "path": [
+          "layers",
+          0,
+          "index"
+        ],
+        "value": 3
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "layer_order $.layers[0].index"
+    ]
+  },
+  {
+    "name": "duplicate layer",
+    "schema": "mind_spec",
+    "set": [
+      {
+        "path": [
+          "layers",
+          1,
+          "id"
+        ],
+        "value": "pixels"
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "duplicate $.layers[1].id"
+    ]
+  },
+  {
+    "name": "unknown asset",
+    "schema": "mind_spec",
+    "set": [
+      {
+        "path": [
+          "layers",
+          0,
+          "asset"
+        ],
+        "value": "missing_mesh"
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "reference $.layers[0].asset"
+    ]
+  },
+  {
+    "name": "runaway activation",
+    "schema": "mind_spec",
+    "set": [
+      {
+        "path": [
+          "defaults",
+          "memory",
+          "retention"
+        ],
+        "value": 0.7
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "unstable $.defaults.memory"
+    ]
+  },
+  {
+    "name": "duplicate layout layer",
+    "schema": "layout",
+    "set": [
+      {
+        "path": [
+          "layers"
+        ],
+        "value": [
+          {
+            "id": "objects",
+            "origin": [
+              0,
+              9,
+              0
+            ],
+            "size": [
+              8,
+              0.5,
+              8
+            ],
+            "node_positions": [
+              [
+                0,
+                9,
+                0
+              ],
+              [
+                1,
+                9,
+                0
+              ]
+            ]
+          },
+          {
+            "id": "objects",
+            "origin": [
+              0,
+              9,
+              0
+            ],
+            "size": [
+              8,
+              0.5,
+              8
+            ],
+            "node_positions": [
+              [
+                0,
+                9,
+                0
+              ],
+              [
+                1,
+                9,
+                0
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "duplicate $.layers[1].id"
+    ]
+  },
+  {
+    "name": "unknown node kind",
+    "schema": "snapshot",
+    "set": [
+      {
+        "path": [
+          "nodes",
+          0,
+          "kind"
+        ],
+        "value": "neuron"
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "enum $.nodes[0].kind"
+    ]
+  },
+  {
+    "name": "dangling link",
+    "schema": "snapshot",
+    "set": [
+      {
+        "path": [
+          "associations",
+          0,
+          "target"
+        ],
+        "value": "mem:ghost"
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "reference $.associations[0].target"
+    ]
+  },
+  {
+    "name": "self link",
+    "schema": "snapshot",
+    "set": [
+      {
+        "path": [
+          "associations",
+          0,
+          "target"
+        ],
+        "value": "mem:house"
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "self_link $.associations[0]"
+    ]
+  },
+  {
+    "name": "unsupported save version",
+    "schema": "mind_save",
+    "set": [
+      {
+        "path": [
+          "format_version"
+        ],
+        "value": 2
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "const $.format_version"
+    ]
+  },
+  {
+    "name": "dangling concept",
+    "schema": "mind_save",
+    "set": [
+      {
+        "path": [
+          "memories",
+          0,
+          "concept_id"
+        ],
+        "value": "concept:ghost"
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "reference $.memories[0].concept_id"
+    ]
+  },
+  {
+    "name": "link to a recognizer",
+    "schema": "mind_save",
+    "set": [
+      {
+        "path": [
+          "associations",
+          0,
+          "target"
+        ],
+        "value": "concept:house"
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "reference $.associations[0].target"
+    ]
+  },
+  {
+    "name": "duplicate memory",
+    "schema": "mind_save",
+    "set": [
+      {
+        "path": [
+          "memories",
+          1,
+          "id"
+        ],
+        "value": "mem:house"
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "duplicate $.memories[1].id",
+      "reference $.associations[0].target"
+    ]
+  },
+  {
+    "name": "runaway activation in a save",
+    "schema": "mind_save",
+    "set": [
+      {
+        "path": [
+          "parameters",
+          "memory",
+          "spread"
+        ],
+        "value": 0.5
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "unstable $.parameters.memory"
+    ]
+  },
+  {
+    "name": "duplicate link",
+    "schema": "mind_save",
+    "set": [
+      {
+        "path": [
+          "associations"
+        ],
+        "value": [
+          {
+            "source": "mem:house",
+            "target": "mem:door",
+            "weight": 0.5,
+            "coactivations": 2,
+            "last_used_tick": 40,
+            "origin": "learned"
+          },
+          {
+            "source": "mem:house",
+            "target": "mem:door",
+            "weight": 0.5,
+            "coactivations": 2,
+            "last_used_tick": 40,
+            "origin": "learned"
+          }
+        ]
+      }
+    ],
+    "remove": [],
+    "errors": [
+      "duplicate $.associations[1]"
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.pyc
+# Godot editor cache
+godot/.godot/
+# Blender backups and generated output
+*.blend1
+blender/output/*
+!blender/output/.gitkeep
+# Built app
+build/

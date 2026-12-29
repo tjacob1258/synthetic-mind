@@ -1,0 +1,38 @@
+{
+  "spec_version": "1.0.0",
+  "layers": [
+    {
+      "id": "objects",
+      "origin": [
+        0,
+        9,
+        0
+      ],
+      "size": [
+        8,
+        0.5,
+        8
+      ],
+      "node_positions": [
+        [
+          0,
+          9,
+          0
+        ],
+        [
+          1,
+          9,
+          0
+        ]
+      ]
+    }
+  ],
+  "memory_region": {
+    "center": [
+      0,
+      18,
+      0
+    ],
+    "radius": 6
+  }
+}

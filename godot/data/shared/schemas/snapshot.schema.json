@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Snapshot",
+  "description": "Written by Godot: a moment of a trained mind for Blender to render.",
+  "type": "object",
+  "properties": {
+    "spec_version": {
+      "$ref": "#/$defs/version"
+    },
+    "tick": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/node_id"
+          },
+          "kind": {
+            "enum": [
+              "recognizer",
+              "memory"
+            ]
+          },
+          "layer": {
+            "$ref": "#/$defs/id"
+          },
+          "label": {
+            "type": "string"
+          },
+          "activation": {
+            "$ref": "#/$defs/unit"
+          },
+          "position": {
+            "$ref": "#/$defs/vec3"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "label",
+          "activation",
+          "position"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "associations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "$ref": "#/$defs/node_id"
+          },
+          "target": {
+            "$ref": "#/$defs/node_id"
+          },
+          "weight": {
+            "$ref": "#/$defs/unit"
+          }
+        },
+        "required": [
+          "source",
+          "target",
+          "weight"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "spec_version",
+    "tick",
+    "nodes",
+    "associations"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "node_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_:.-]+$"
+    },
+    "unit": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "vec3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    }
+  }
+}

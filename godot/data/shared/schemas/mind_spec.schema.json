@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mind spec",
+  "description": "Shared constants read by Blender and Godot.",
+  "type": "object",
+  "properties": {
+    "spec_version": {
+      "$ref": "#/$defs/version"
+    },
+    "units": {
+      "type": "object",
+      "properties": {
+        "length": {
+          "const": "meter"
+        },
+        "up_axis": {
+          "const": "Y"
+        }
+      },
+      "required": [
+        "length",
+        "up_axis"
+      ],
+      "additionalProperties": false
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/layer"
+      },
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "memory_region": {
+      "type": "object",
+      "properties": {
+        "center": {
+          "$ref": "#/$defs/vec3"
+        },
+        "radius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "asset": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "center",
+        "radius",
+        "color",
+        "asset"
+      ],
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+\\.glb$"
+          }
+        },
+        "required": [
+          "id",
+          "file"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "shape_vocabulary": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "minItems": 1
+    },
+    "starter_concepts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "minItems": 1
+    },
+    "defaults": {
+      "$ref": "#/$defs/parameters"
+    }
+  },
+  "required": [
+    "spec_version",
+    "units",
+    "layers",
+    "memory_region",
+    "assets",
+    "shape_vocabulary",
+    "starter_concepts",
+    "defaults"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9A-F]{6}$"
+    },
+    "unit": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "vec3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "layer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "enum": [
+            "pixels",
+            "edges",
+            "shapes",
+            "objects",
+            "concepts"
+          ]
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "learned": {
+          "type": "boolean"
+        },
+        "grid": {
+          "type": "object",
+          "properties": {
+            "columns": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "rows": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "channels": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "columns",
+            "rows",
+            "channels"
+          ],
+          "additionalProperties": false
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "height": {
+          "type": "number"
+        },
+        "asset": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "id",
+        "index",
+        "name",
+        "description",
+        "learned",
+        "color",
+        "height",
+        "asset"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "tick_rate_hz": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 240
+        },
+        "recognition": {
+          "type": "object",
+          "properties": {
+            "gain": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "threshold": {
+              "$ref": "#/$defs/unit"
+            },
+            "expectation_bias": {
+              "$ref": "#/$defs/unit"
+            },
+            "minimum_evidence": {
+              "$ref": "#/$defs/unit"
+            }
+          },
+          "required": [
+            "gain",
+            "threshold",
+            "expectation_bias",
+            "minimum_evidence"
+          ],
+          "additionalProperties": false
+        },
+        "memory": {
+          "type": "object",
+          "properties": {
+            "retention": {
+              "$ref": "#/$defs/unit"
+            },
+            "spread": {
+              "$ref": "#/$defs/unit"
+            },
+            "learning_rate": {
+              "$ref": "#/$defs/unit"
+            },
+            "decay_per_second": {
+              "type": "number",
+              "minimum": 0
+            },
+            "association_window": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Seconds for a memory's trace to fade to 37%."
+            }
+          },
+          "required": [
+            "retention",
+            "spread",
+            "learning_rate",
+            "decay_per_second",
+            "association_window"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "tick_rate_hz",
+        "recognition",
+        "memory"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

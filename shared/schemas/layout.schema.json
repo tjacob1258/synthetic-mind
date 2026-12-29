@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Layout",
+  "description": "Written by Blender: where Godot places each layer and the memory region.",
+  "type": "object",
+  "properties": {
+    "spec_version": {
+      "$ref": "#/$defs/version"
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "origin": {
+            "$ref": "#/$defs/vec3"
+          },
+          "size": {
+            "$ref": "#/$defs/vec3"
+          },
+          "node_positions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/vec3"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "origin",
+          "size",
+          "node_positions"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "memory_region": {
+      "type": "object",
+      "properties": {
+        "center": {
+          "$ref": "#/$defs/vec3"
+        },
+        "radius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "center",
+        "radius"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "spec_version",
+    "layers",
+    "memory_region"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "vec3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    }
+  }
+}

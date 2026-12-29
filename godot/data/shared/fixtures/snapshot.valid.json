@@ -1,0 +1,47 @@
+{
+  "spec_version": "1.0.0",
+  "tick": 42,
+  "nodes": [
+    {
+      "id": "concept:house",
+      "kind": "recognizer",
+      "layer": "concepts",
+      "label": "house",
+      "activation": 0.9,
+      "position": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "id": "mem:house",
+      "kind": "memory",
+      "label": "house",
+      "activation": 0.8,
+      "position": [
+        0,
+        18,
+        0
+      ]
+    },
+    {
+      "id": "mem:door",
+      "kind": "memory",
+      "label": "door",
+      "activation": 0.3,
+      "position": [
+        1,
+        18,
+        0
+      ]
+    }
+  ],
+  "associations": [
+    {
+      "source": "mem:house",
+      "target": "mem:door",
+      "weight": 0.5
+    }
+  ]
+}

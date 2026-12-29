@@ -1,0 +1,144 @@
+{
+  "spec_version": "1.0.0",
+  "units": {
+    "length": "meter",
+    "up_axis": "Y"
+  },
+  "layers": [
+    {
+      "id": "pixels",
+      "index": 0,
+      "name": "Pixels",
+      "description": "Normalized grayscale input.",
+      "learned": false,
+      "grid": {
+        "columns": 64,
+        "rows": 64,
+        "channels": 1
+      },
+      "color": "#4A6FA5",
+      "height": 0.0,
+      "asset": "node_pixel"
+    },
+    {
+      "id": "edges",
+      "index": 1,
+      "name": "Edges",
+      "description": "Oriented edge strength pooled from pixels.",
+      "learned": false,
+      "grid": {
+        "columns": 16,
+        "rows": 16,
+        "channels": 4
+      },
+      "color": "#2EC4B6",
+      "height": 3.0,
+      "asset": "node_edge"
+    },
+    {
+      "id": "shapes",
+      "index": 2,
+      "name": "Shapes",
+      "description": "Geometric primitives found in traced contours.",
+      "learned": false,
+      "color": "#9BDE7E",
+      "height": 6.0,
+      "asset": "node_shape"
+    },
+    {
+      "id": "objects",
+      "index": 3,
+      "name": "Objects",
+      "description": "Learned spatial arrangements of shapes.",
+      "learned": true,
+      "color": "#FFB347",
+      "height": 9.0,
+      "asset": "node_object"
+    },
+    {
+      "id": "concepts",
+      "index": 4,
+      "name": "Concepts",
+      "description": "Learned ideas that pool several object variants.",
+      "learned": true,
+      "color": "#FF6F91",
+      "height": 12.0,
+      "asset": "node_concept"
+    }
+  ],
+  "memory_region": {
+    "center": [
+      0.0,
+      19.5,
+      0.0
+    ],
+    "radius": 6.0,
+    "color": "#B388FF",
+    "asset": "node_memory"
+  },
+  "assets": [
+    {
+      "id": "node_pixel",
+      "file": "node_pixel.glb"
+    },
+    {
+      "id": "node_edge",
+      "file": "node_edge.glb"
+    },
+    {
+      "id": "node_shape",
+      "file": "node_shape.glb"
+    },
+    {
+      "id": "node_object",
+      "file": "node_object.glb"
+    },
+    {
+      "id": "node_concept",
+      "file": "node_concept.glb"
+    },
+    {
+      "id": "node_memory",
+      "file": "node_memory.glb"
+    },
+    {
+      "id": "pathway",
+      "file": "pathway.glb"
+    }
+  ],
+  "shape_vocabulary": [
+    "line",
+    "arc",
+    "circle",
+    "ellipse",
+    "triangle",
+    "rectangle",
+    "polygon"
+  ],
+  "starter_concepts": [
+    "house",
+    "tree",
+    "sun",
+    "face",
+    "car",
+    "boat",
+    "flower",
+    "cup"
+  ],
+  "defaults": {
+    "tick_rate_hz": 20,
+    "recognition": {
+      "gain": 12.0,
+      "threshold": 0.55,
+      "expectation_bias": 0.15,
+      "minimum_evidence": 0.35
+    },
+    "memory": {
+      "retention": 0.6,
+      "spread": 0.3,
+      "learning_rate": 0.1,
+      "decay_per_second": 0.001,
+      "association_window": 2.0
+    }
+  }
+}

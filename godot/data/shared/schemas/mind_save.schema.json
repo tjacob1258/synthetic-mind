@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mind save",
+  "description": "Persistent state of one mind.",
+  "type": "object",
+  "properties": {
+    "format_version": {
+      "const": 1
+    },
+    "spec_version": {
+      "$ref": "#/$defs/version"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tick": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "simulated_time_us": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "parameters": {
+      "$ref": "#/$defs/parameters"
+    },
+    "recognizers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/recognizer"
+      }
+    },
+    "memories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/memory"
+      }
+    },
+    "associations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/association"
+      }
+    }
+  },
+  "required": [
+    "format_version",
+    "spec_version",
+    "name",
+    "tick",
+    "simulated_time_us",
+    "parameters",
+    "recognizers",
+    "memories",
+    "associations"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "node_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_:.-]+$"
+    },
+    "unit": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "vec2": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "recognizer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/node_id"
+        },
+        "layer": {
+          "enum": [
+            "objects",
+            "concepts"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "threshold": {
+          "$ref": "#/$defs/unit"
+        },
+        "gain": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "examples_seen": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "$ref": "#/$defs/node_id"
+              },
+              "weight": {
+                "$ref": "#/$defs/unit"
+              },
+              "expected_size": {
+                "type": "number",
+                "minimum": 0
+              },
+              "size_variability": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "expected_position": {
+                "$ref": "#/$defs/vec2"
+              },
+              "position_variability": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "source",
+              "weight",
+              "expected_size",
+              "size_variability",
+              "expected_position",
+              "position_variability"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "layer",
+        "label",
+        "threshold",
+        "gain",
+        "examples_seen",
+        "inputs"
+      ],
+      "additionalProperties": false
+    },
+    "memory": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/node_id"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "concept_id": {
+          "$ref": "#/$defs/node_id"
+        },
+        "activation": {
+          "$ref": "#/$defs/unit"
+        },
+        "times_activated": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "created_tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "thumbnail_png_base64": {
+          "type": "string"
+        },
+        "pending_input": {
+          "$ref": "#/$defs/unit"
+        },
+        "trace": {
+          "$ref": "#/$defs/unit"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "activation",
+        "times_activated",
+        "created_tick",
+        "pending_input",
+        "trace"
+      ],
+      "additionalProperties": false
+    },
+    "association": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/node_id"
+        },
+        "target": {
+          "$ref": "#/$defs/node_id"
+        },
+        "weight": {
+          "$ref": "#/$defs/unit"
+        },
+        "coactivations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "last_used_tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "origin": {
+          "enum": [
+            "learned",
+            "manual"
+          ]
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "weight",
+        "coactivations",
+        "last_used_tick",
+        "origin"
+      ],
+      "additionalProperties": false
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "tick_rate_hz": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 240
+        },
+        "recognition": {
+          "type": "object",
+          "properties": {
+            "gain": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "threshold": {
+              "$ref": "#/$defs/unit"
+            },
+            "expectation_bias": {
+              "$ref": "#/$defs/unit"
+            },
+            "minimum_evidence": {
+              "$ref": "#/$defs/unit"
+            }
+          },
+          "required": [
+            "gain",
+            "threshold",
+            "expectation_bias",
+            "minimum_evidence"
+          ],
+          "additionalProperties": false
+        },
+        "memory": {
+          "type": "object",
+          "properties": {
+            "retention": {
+              "$ref": "#/$defs/unit"
+            },
+            "spread": {
+              "$ref": "#/$defs/unit"
+            },
+            "learning_rate": {
+              "$ref": "#/$defs/unit"
+            },
+            "decay_per_second": {
+              "type": "number",
+              "minimum": 0
+            },
+            "association_window": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Seconds for a memory's trace to fade to 37%."
+            }
+          },
+          "required": [
+            "retention",
+            "spread",
+            "learning_rate",
+            "decay_per_second",
+            "association_window"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "tick_rate_hz",
+        "recognition",
+        "memory"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
